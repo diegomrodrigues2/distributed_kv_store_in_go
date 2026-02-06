@@ -1,0 +1,202 @@
+{
+    "info": {
+        "name": "Distributed KV Store (DKV)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Records",
+            "item": [
+                {
+                    "name": "Create/Update Record",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"key\": \"user:1\",\n    \"value\": \"Alice\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "http://localhost:8081/records",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "records"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Record",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8081/records/user:1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "records",
+                                "user:1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Status & Monitoring",
+            "item": [
+                {
+                    "name": "Get Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8081/status",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "status"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin",
+            "item": [
+                {
+                    "name": "Cluster Nodes",
+                    "item": [
+                        {
+                            "name": "List Nodes",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "http://localhost:8081/admin/nodes",
+                                    "protocol": "http",
+                                    "host": [
+                                        "localhost"
+                                    ],
+                                    "port": "8081",
+                                    "path": [
+                                        "admin",
+                                        "nodes"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Add Node",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"id\": \"node4\",\n    \"address\": \"localhost:8084\",\n    \"role\": \"follower\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "http://localhost:8081/admin/nodes",
+                                    "protocol": "http",
+                                    "host": [
+                                        "localhost"
+                                    ],
+                                    "port": "8081",
+                                    "path": [
+                                        "admin",
+                                        "nodes"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Remove Node",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [],
+                                "url": {
+                                    "raw": "http://localhost:8081/admin/nodes?id=node4",
+                                    "protocol": "http",
+                                    "host": [
+                                        "localhost"
+                                    ],
+                                    "port": "8081",
+                                    "path": [
+                                        "admin",
+                                        "nodes"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "id",
+                                            "value": "node4"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Get Full Config",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8081/admin/config",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "admin",
+                                "config"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Storage Metadata",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8081/admin/storage",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "admin",
+                                "storage"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

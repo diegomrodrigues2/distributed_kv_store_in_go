@@ -1,0 +1,33 @@
+{
+    "storage_path": "./data",
+    "quorum_size": 2,
+    "flush_interval_ms": 5000,
+    "election_timeout_ms": 1500,
+    "nodes": [
+        {
+            "id": "node1",
+            "address": "dkv-node1:8081",
+            "role": "follower"
+        },
+        {
+            "id": "node2",
+            "address": "dkv-node2:8081",
+            "role": "follower"
+        },
+        {
+            "id": "node3",
+            "address": "dkv-node3:8081",
+            "role": "follower"
+        }
+    ],
+    "load_balancer_nodes": [
+        {
+            "id": "lb1",
+            "address": "lb1:8081"
+        },
+        {
+            "id": "lb2",
+            "address": "lb2:8081"
+        }
+    ]
+}
